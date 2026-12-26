@@ -4,9 +4,13 @@ import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import './style.css';
+import catLogoUrl from '../assets/we4ve-cat-logo.png';
+import vintageComputerUrl from '../assets/we4ve-vintage-computer.png';
+import pixelCatSpriteUrl from '../assets/we4ve-pixel-cat-sprite.png';
+import seatCueSnacksUrl from '../assets/seatcue-cinema-snacks.png';
 
 function Mark({light=false}:{light?:boolean}) { return <Link to="/" className={`brand ${light?'light':''}`} aria-label="WE4VE home"><CatMark/><span>WE<span className="brand-four">4</span>VE</span></Link> }
-function CatMark(){return <img className="cat-mark" src="/assets/we4ve-cat-logo.png" alt="" aria-hidden="true"/>}
+function CatMark(){return <img className="cat-mark" src={catLogoUrl} alt="" aria-hidden="true"/>}
 function Header(){const [open,setOpen]=useState(false);const loc=useLocation();React.useEffect(()=>setOpen(false),[loc]);return <header className="site-header"><Mark/><button className="menu-toggle" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?'nav open':'nav'}>{loc.pathname!=='/products/seatcue'&&<NavLink to="/" end>Home</NavLink>}<NavLink to="/products">Products</NavLink><NavLink to="/about">About</NavLink><NavLink to="/contact">Contact</NavLink>{loc.pathname==='/products/seatcue'&&<Link className="sc-nav-cta" to="/contact">Let’s talk <ArrowUpRight size={14}/></Link>}</nav></header>}
 function Footer({story=false}:{story?:boolean}){return <footer className={`footer${story?' story-footer':''}`}><div className="footer-top"><div><span className="eyebrow">HAVE A GOOD ONE IN MIND?</span><h2>Let’s make it real.</h2><p>Creating thoughtful digital experiences through creativity and technology.</p></div><Link to="/contact" className="button button-cream">Start a conversation <ArrowUpRight size={17}/></Link></div><div className="footer-bottom"><Mark light/><span>© 2026 WE4VE. All rights reserved. <i>·</i> Kochi, India</span><div className="footer-links"><Link to="/">Home</Link><Link to="/products">Products</Link><Link to="/products/seatcue">SeatCue</Link><Link to="/about">About</Link><Link to="/contact">Contact</Link><button className="back-top" type="button" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}>Back to top ↑</button></div></div></footer>}
 function SectionLabel({children}:{children:string}){return <div className="section-label"><span className="spark">✳</span>{children}</div>}
@@ -54,10 +58,10 @@ function Computer(){
   function resetTilt(e:React.PointerEvent<HTMLDivElement>){e.currentTarget.style.setProperty('--tilt-x','0deg');e.currentTarget.style.setProperty('--tilt-y','0deg')}
   return <div ref={scene} className={`computer-wrap computer-${state}`} data-cat-state={state} onPointerMove={tilt} onPointerLeave={resetTilt}>
     <motion.div className="computer-parallax" style={{y:reduced?0:parallax}}><div className="computer-float"><div className="computer-object">
-    <img className="computer-art" src="/assets/we4ve-vintage-computer.png" alt="Vintage beige Macintosh computer with a connected keyboard and mouse" onDoubleClick={()=>reactTo('double')}/>
+    <img className="computer-art" src={vintageComputerUrl} alt="Vintage beige Macintosh computer with a connected keyboard and mouse" onDoubleClick={()=>reactTo('double')}/>
     <div className="crt-surface" aria-label="WE4VE sleeping cat on the computer screen">
       <button className="mascot-button" type="button" aria-label="Play with the sleeping cat" disabled={active} onClick={()=>reactTo('cat')} onMouseEnter={notice} onMouseLeave={settle} onFocus={notice} onBlur={settle}>
-        <img className="mascot-sprite" src="/assets/we4ve-pixel-cat-sprite.png" alt="" aria-hidden="true" draggable="false"/>
+        <img className="mascot-sprite" src={pixelCatSpriteUrl} alt="" aria-hidden="true" draggable="false"/>
       </button>
       {state==='booting'&&<button className="startup-skip" type="button" onClick={()=>setState('sleeping')}>SKIP STARTUP ↗</button>}
       {message&&<div className="crt-message" role="status" aria-live="polite">{message}</div>}
@@ -92,7 +96,7 @@ function SeatCueHeroVisual(){
   return <motion.div className="sc-cinema-stage" initial={showMotion?{opacity:0,y:30,scale:.97}:false} animate={{opacity:1,y:0,scale:1}} transition={{duration:.8,delay:.18,ease:[.22,.7,.2,1]}} aria-label="SeatCue sample snack ordering interface beside cinema popcorn and a cold drink">
     <div className="sc-cinema-glow" aria-hidden="true"/>
     <div className="sc-velvet-fold fold-one" aria-hidden="true"/><div className="sc-velvet-fold fold-two" aria-hidden="true"/>
-    <img className="sc-cinema-snacks" src="/assets/seatcue-cinema-snacks.png" alt="Fresh popcorn and a cold drink for the movie"/>
+    <img className="sc-cinema-snacks" src={seatCueSnacksUrl} alt="Fresh popcorn and a cold drink for the movie"/>
     <div className="sc-pop-burst" aria-hidden="true"><i/><i/><i/><i/><i/></div><div className="sc-drink-glints" aria-hidden="true"><i/><i/><i/></div>
     <motion.div className="sc-show-phone" animate={showMotion?{y:[0,-5,0]}:undefined} transition={{duration:5.8,repeat:Infinity,ease:'easeInOut'}}>
       <span className="sc-phone-button sc-phone-mute" aria-hidden="true"/><span className="sc-phone-button sc-phone-volume-up" aria-hidden="true"/><span className="sc-phone-button sc-phone-volume-down" aria-hidden="true"/><span className="sc-phone-button sc-phone-power" aria-hidden="true"/>
