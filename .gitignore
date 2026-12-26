@@ -9,3 +9,6 @@ build/
 .idea/
 *.tsbuildinfo
 work/swift-module-cache/
+dist-ssr/
+test-results/
+playwright-report/

@@ -1,0 +1,75 @@
+export interface RouteMeta {
+  path: string;
+  title: string;
+  description: string;
+  canonical: string;
+  ogType?: 'website';
+  ogImage?: string;
+  robots?: string;
+}
+
+export const SITE_ORIGIN = 'https://we4ve.in';
+export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-we4ve.png`;
+
+export const PUBLIC_ROUTES: RouteMeta[] = [
+  {
+    path: '/',
+    title: 'WE4VE — We build ideas into products',
+    description:
+      'WE4VE is a software product company from Kochi, India. We design, develop and bring useful digital products to life.',
+    canonical: `${SITE_ORIGIN}/`,
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  {
+    path: '/products',
+    title: 'Products — WE4VE',
+    description:
+      'Explore digital products made at WE4VE, including SeatCue — seat-side food ordering designed for cinema guests.',
+    canonical: `${SITE_ORIGIN}/products`,
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  {
+    path: '/products/seatcue',
+    title: 'SeatCue — Cinema food ordering from your seat | WE4VE',
+    description:
+      'Order snacks from your cinema seat at any point in the film. Choose seat-side delivery or express counter pickup with SeatCue by WE4VE.',
+    canonical: `${SITE_ORIGIN}/products/seatcue`,
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  {
+    path: '/about',
+    title: 'About — WE4VE',
+    description:
+      'WE4VE is a software product company in Kochi, Kerala combining design thinking, creativity and thoughtful engineering.',
+    canonical: `${SITE_ORIGIN}/about`,
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  {
+    path: '/contact',
+    title: 'Contact — WE4VE',
+    description:
+      'Get in touch with WE4VE in Kochi, India for SeatCue enquiries, product ideas or business enquiries. Email support@we4ve.in.',
+    canonical: `${SITE_ORIGIN}/contact`,
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+];
+
+export const NOT_FOUND_META: RouteMeta = {
+  path: '/404',
+  title: 'Page not found — WE4VE',
+  description: 'The page you are looking for could not be found on WE4VE.',
+  canonical: `${SITE_ORIGIN}/404`,
+  ogType: 'website',
+  ogImage: DEFAULT_OG_IMAGE,
+  robots: 'noindex,follow',
+};
+
+export function getRouteMeta(pathname: string): RouteMeta {
+  const normalized = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
+  return PUBLIC_ROUTES.find((r) => r.path === normalized) ?? NOT_FOUND_META;
+}
