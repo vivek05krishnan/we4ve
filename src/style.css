@@ -870,3 +870,377 @@ body:has(.seatcue-page) .site-header{border:0!important}body:has(.seatcue-page) 
 body:has(.story-home) footer.story-footer .footer-top p{color:#53645c!important}
 @media(max-width:900px){.computer-caption{bottom:-1%}}
 @media(max-width:700px){.computer-caption{bottom:-1%;right:1.5%}}
+
+/* ============================================================================
+   Release-candidate fixes: contrast tokens, a11y, mobile menu, seat map,
+   shared interactive SeatCue phone, and enquiry form states.
+   ============================================================================ */
+:root{
+  --accent-on-light:#9A4D2E;
+  --accent-on-dark:#F0A37E;
+  --muted-on-light:#4A5850;
+  --muted-on-dark:#CDD9D1;
+  --focus-ring-light:#123D32;
+  --focus-ring-dark:#F4F0E5;
+  --danger-on-light:#9E240B;
+}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none}
+
+/* Accessible focus outlines across all interactive controls */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--focus-ring-dark);
+  outline-offset:3px;
+}
+.product-listing a:focus-visible,.product-listing button:focus-visible,
+.problem a:focus-visible,.problem button:focus-visible,
+.sc-features a:focus-visible,.sc-features button:focus-visible,
+.sc-benefits a:focus-visible,.sc-benefits button:focus-visible,
+.beliefs a:focus-visible,.beliefs button:focus-visible,
+.about-end a:focus-visible,.about-end button:focus-visible,
+.contact-form a:focus-visible,.contact-form button:focus-visible,
+.contact-form input:focus-visible,.contact-form select:focus-visible,.contact-form textarea:focus-visible,
+.approach-story a:focus-visible,.approach-story button:focus-visible,
+.home-contact a:focus-visible,.home-contact button:focus-visible,
+.footer .footer-links a:focus-visible,.footer .back-top:focus-visible,
+.sc-interactive-phone button:focus-visible{
+  outline-color:var(--focus-ring-light);
+}
+
+/* Enquiry anchor offset below header */
+#enquiry,#how-it-works,#seatcue-features{scroll-margin-top:96px}
+@media(max-width:700px){#enquiry,#how-it-works,#seatcue-features{scroll-margin-top:80px}}
+
+/* Accessible contrast fixes preserving green/cream/peach brand palette */
+.story-home .chapter-two .story-process-head .is-accent,
+.story-home .chapter-four .is-accent,
+.page-intro .is-accent,
+.about-hero .is-accent,
+.contact-hero .is-accent,
+.product-listing .is-accent,
+.problem .is-accent,
+.sc-features .is-accent,
+.sc-benefits .is-accent,
+.about-end .is-accent,
+.belief-list article>span,
+.sc-flow-list article>span,
+.sc-benefit-list article>span,
+.sc-flow-list svg,
+.product-listing .orbit-note,
+.product-listing .eyebrow,
+.step-number,
+.footer .footer-links a:hover,
+.footer .back-top:hover,
+.sc-interactive-phone .sc-show-item strong{
+  color:var(--accent-on-light)!important;
+}
+
+.story-home .chapter-five .is-accent{
+  color:var(--accent-on-dark)!important;
+}
+
+.hero .hero-note,
+.featured .featured-copy>p,
+.story-home .chapter-three .featured-copy>p,
+.sc-cinema-hero .sc-cinema-disclaimer,
+.sc-cinema-hero .sc-cinema-copy>p,
+.contact-layout .contact-aside small,
+.contact-layout .social-placeholder a span,
+.seatcue-page .sc-cta>p,
+.vision-sign,
+.footer .footer-top p{
+  color:var(--muted-on-dark)!important;
+}
+
+/* Ensure story footer top paragraph on dark green stays bright and readable */
+body:has(.story-home) footer.story-footer .footer-top p,
+.footer.story-footer .footer-top p{
+  color:#E6EDE8!important;
+}
+
+/* Muted text on cream/ivory/sage surfaces */
+.story-home .chapter-two .story-process-head>p,
+.story-home .chapter-four .chapter-four-copy,
+.story-home .chapter-two .steps-caption,
+.story-home .chapter-two .story-step p,
+.story-home .chapter-two .story-step.is-current p,
+.story-home .chapter-two .story-step.is-complete p,
+.contact-hero>p,
+.product-listing .product-feature-copy>p,
+.seatcue-page .problem-grid>p,
+.sc-flow-list p,
+.sc-benefits-head>p,
+.sc-benefit-list p,
+.belief-list p,
+.about-end>p,
+.contact-form .form-heading>span:last-child,
+.contact-form label>span,
+.contact-form label .optional-tag,
+.contact-form .form-note,
+.contact-form input::placeholder,
+.contact-form textarea::placeholder,
+.sc-phone-glass .sc-show-meta,
+.sc-phone-glass .sc-show-header small,
+.sc-show-header small,
+.sc-show-item small,
+.movie-top span:last-child,
+.screen-caption{
+  color:var(--muted-on-light)!important;
+}
+.seatcue-page .cinema-strip,
+.seatcue-page .cinema-strip>span{
+  color:#E6EDE8!important;
+}
+.seatcue-visual .movie-top span:first-child,
+.seatcue-visual .movie-top span:last-child,
+.seatcue-visual .screen-caption{
+  color:#DCE5DF!important;
+}
+
+/* Accent & CTA buttons on dark green with accessible contrast (5.7:1+) */
+.button-dark,
+.contact-form .button-dark,
+.story-home .chapter-three .button-dark,
+.story-home .chapter-five .button-dark,
+.featured .button{background:#E39B77!important;color:#123D32!important}
+.button-dark:hover,
+.contact-form .button-dark:hover,
+.story-home .chapter-three .button-dark:hover,
+.story-home .chapter-five .button-dark:hover,
+.featured .button:hover{background:#123D32!important;color:#F4F0E5!important}
+.hero .button-dark:hover,
+.story-home .chapter-three .button-dark:hover,
+.story-home .chapter-five .button-dark:hover{background:#D5E0C3!important;color:#123D32!important}
+.footer-top .button-cream,
+.footer.story-footer .footer-top .button-cream,
+.seatcue-page .sc-cta .button-cream{background:#F4F0E5!important;color:#123D32!important}
+.footer-top .button-cream:hover,
+.footer.story-footer .footer-top .button-cream:hover,
+.seatcue-page .sc-cta .button-cream:hover{background:#D5E0C3!important;color:#123D32!important}
+.story-home .chapter-two .story-step{opacity:1!important}
+.story-home .chapter-two .story-step p{color:#4A5850!important;opacity:1!important}
+.seatcue-phone .sc-show-meta,.sc-interactive-phone .sc-show-meta{color:#4A5850!important}
+.seatcue-page .sc-cta h2 .is-accent{color:var(--accent-on-dark)!important}
+.sc-cinema-hero .is-accent,
+.story-home .chapter-three .featured-copy h2 .is-accent,
+.about-vision .is-accent,
+.hero h1 em{
+  color:var(--accent-on-dark)!important;
+}
+
+/* Footer bottom on light sage fade */
+.footer .footer-bottom .brand .brand-four,
+.footer.story-footer .footer-bottom .brand .brand-four{color:var(--accent-on-light)!important}
+.footer .footer-bottom i{color:var(--accent-on-light)!important}
+.footer.story-footer .footer-top .eyebrow,
+.footer .footer-top .eyebrow{color:#D5E0C3!important}
+
+/* Keep brand-four visible on dark header */
+.site-header .brand .brand-four{color:var(--accent-on-dark)!important}
+body:has(.seatcue-page) .site-header .brand .brand-four{color:var(--accent-on-dark)!important}
+
+/* Mobile navigation visibility & focusability */
+@media(max-width:700px){
+  .site-header .nav{
+    display:flex!important;
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(-6px);
+    transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;
+    background:var(--color-primary)!important;
+    color:var(--color-background)!important;
+    border-bottom:1px solid rgba(244,240,229,.22);
+    z-index:40;
+  }
+  .site-header .nav.open{
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+    transition:opacity .18s ease,transform .18s ease,visibility 0s;
+  }
+  .site-header .nav>a{
+    color:var(--color-background)!important;
+    border-color:rgba(244,240,229,.2)!important;
+  }
+  .site-header .menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+}
+
+/* Interactive SeatCue seat map buttons (F8–F16) */
+.seat-row{display:flex;gap:7px;flex-wrap:nowrap}
+.seat-row .seat-pill{
+  position:relative;
+  min-width:42px;
+  height:50px;
+  padding:4px 2px;
+  border:2px solid rgba(18,61,50,.32);
+  border-radius:11px 11px 6px 6px;
+  background:#E5DFD2;
+  color:#123D32;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  font:600 11px/1 var(--mono);
+  transition:transform .16s ease,background .16s ease,border-color .16s ease;
+}
+.seat-row .seat-pill.seat-active{
+  background:#123D32;
+  color:#F4F0E5;
+  border-color:#123D32;
+  box-shadow:0 0 0 2px var(--color-background),0 0 0 4px #123D32;
+  transform:translateY(-6px);
+}
+.seat-row .seat-pill .seat-marker{font-size:8px;line-height:1;color:#F0A37E}
+.seat-row .seat-pill:not(.seat-active):hover{background:#D5E0C3;border-color:#123D32}
+@media(max-width:700px){
+  .cinema-strip{height:auto;min-height:108px;padding:18px 10px;flex-direction:column;gap:12px}
+  .seat-row{gap:4px;max-width:100%;justify-content:center}
+  .seat-row .seat-pill{min-width:30px;height:40px;font-size:9px;border-width:1.5px;border-radius:8px 8px 5px 5px}
+  .seat-row .seat-pill.seat-active{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--color-background),0 0 0 3px #123D32}
+}
+
+/* Shared interactive SeatCue sample phone */
+.sc-phone-title{margin:0 0 4px;font:700 22px/1.05 var(--font-head);letter-spacing:-.05em;color:#123D32}
+.sc-sample-badge{margin:0 0 9px;font:500 8px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#4A5850}
+.sc-show-tabs{display:flex;gap:5px;margin-bottom:8px}
+.sc-show-tabs button,
+.sc-show-tabs>*{
+  padding:4px 8px;
+  border:1px solid rgba(18,61,50,.28);
+  border-radius:999px;
+  background:transparent;
+  color:#123D32;
+  font:600 9px/1 var(--font-body);
+}
+.sc-show-tabs button.is-tab-active,
+.sc-show-tabs b{
+  background:#123D32;
+  border-color:#123D32;
+  color:#F4F0E5;
+}
+.sc-interactive-phone .sc-show-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 0;
+  border-bottom:1px solid rgba(18,61,50,.15);
+}
+.sc-interactive-phone .sc-show-item-copy{display:grid;gap:2px;flex:1;min-width:0;text-align:left}
+.sc-interactive-phone .sc-show-item-copy b{font-size:10.5px;color:#123D32}
+.sc-interactive-phone .sc-show-item-copy small{font-size:8.5px;color:#4A5850}
+.sc-qty-control{display:flex;align-items:center;gap:4px}
+.sc-qty-control button{
+  min-width:22px;
+  height:22px;
+  padding:0 5px;
+  border:1px solid rgba(18,61,50,.35);
+  border-radius:6px;
+  background:#fffdf8;
+  color:#123D32;
+  font:700 12px/1 var(--mono);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.sc-qty-control button:hover{background:#123D32;color:#F4F0E5;border-color:#123D32}
+.sc-qty-control span{min-width:14px;text-align:center;font:700 10px var(--mono);color:#123D32}
+.sc-interactive-phone .order-choice{margin-top:8px;font-size:9px;color:#123D32}
+.sc-interactive-phone .order-choice>b{display:block;margin-bottom:4px;font-size:9px}
+.sc-interactive-phone .order-choice button{
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  width:100%;
+  padding:5px 7px;
+  margin-top:3px;
+  border:1px solid rgba(18,61,50,.22);
+  border-radius:6px;
+  background:rgba(255,253,248,.65);
+  color:#123D32;
+  text-align:left;
+  font-size:9.5px;
+}
+.sc-interactive-phone .order-choice button.choice-active{
+  border-color:#123D32;
+  background:rgba(18,61,50,.08);
+  font-weight:600;
+}
+.sc-interactive-phone .order-choice button .choice-dot{
+  flex:none;
+  width:8px;
+  height:8px;
+  margin-top:2px;
+  margin-right:0;
+  border:1.5px solid #123D32;
+  border-radius:50%;
+}
+.sc-interactive-phone .order-choice button.choice-active .choice-dot{background:#123D32;border-color:#123D32}
+.sc-interactive-phone .order-choice button small{display:block;margin:1px 0 0;font-size:8px;color:#4A5850;font-weight:400}
+.sc-interactive-phone .mock-order,.sc-interactive-phone .sc-show-cart{
+  width:100%;
+  margin-top:9px;
+  padding:9px 11px;
+  border:0;
+  border-radius:8px;
+  background:#123D32!important;
+  color:#F4F0E5!important;
+  font:600 10px/1 var(--font-body);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.sc-interactive-phone .mock-order:disabled{opacity:.5;cursor:not-allowed}
+.sc-interactive-phone .order-summary{display:grid;gap:6px;padding:8px;border:1px solid rgba(18,61,50,.2);border-radius:8px;background:#fffdf8;color:#123D32}
+.sc-interactive-phone .order-summary>span{font:700 8px var(--mono);letter-spacing:.06em;color:var(--accent-on-light)}
+.sample-summary-list{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:9.5px;border-bottom:1px solid rgba(18,61,50,.15);padding-bottom:6px}
+.sample-summary-list li,.sample-summary-row{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:9.5px}
+.sample-summary-total{font-weight:700;padding-top:4px;border-top:1px solid rgba(18,61,50,.15)}
+.sc-interactive-phone .order-summary>small{font-size:8px;color:#4A5850}
+.seatcue-phone.sc-interactive-phone{width:252px;height:auto;min-height:420px;transform:rotate(2deg)}
+.sc-show-phone.sc-interactive-phone{height:auto!important;min-height:470px!important;max-height:none!important}
+.sc-show-phone.sc-interactive-phone .sc-phone-glass{position:relative;inset:auto;margin:5px;padding:34px 14px 20px}
+@media(max-width:700px){
+  .seatcue-phone.sc-interactive-phone{width:100%;max-width:264px;transform:none}
+  .sc-show-phone.sc-interactive-phone{width:248px!important;translate:0 0!important;rotate:0deg!important;margin-inline:auto}
+  .seatcue-page .sc-cinema-stage{height:auto!important;min-height:500px!important;padding:12px 0 38px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .seatcue-page .sc-cinema-snacks{opacity:.22;right:0;bottom:0;width:85%;height:60%;pointer-events:none}
+  .seatcue-page .sc-stage-caption{position:relative;left:auto;right:auto;bottom:auto;margin-top:12px;text-align:center}
+}
+
+/* Contact form states, validation, copy enquiry & manual fallback */
+.enquiry-section{min-width:0}
+.contact-form .form-heading h2{margin:0;font:600 11px/1.3 var(--mono);letter-spacing:.1em;color:#123D32}
+.contact-form input[aria-invalid="true"],
+.contact-form select[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"]{
+  border-color:var(--danger-on-light)!important;
+  box-shadow:0 0 0 2px rgba(158,36,11,.15);
+}
+.field-error{color:var(--danger-on-light);font:500 12px/1.35 var(--font-body)}
+.form-error-box{padding:12px 14px;border:1px solid var(--danger-on-light);background:#FDF2EF;border-radius:4px;display:grid;gap:8px}
+.form-error-box .form-error{margin:0;color:var(--danger-on-light);font-size:13px;line-height:1.45}
+.fallback-mailto{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--font-body);color:#123D32;text-decoration:underline;width:fit-content}
+.form-success{padding:12px 14px;border:1px solid #1E5A35;background:#ECF6EF;color:#16472A!important;border-radius:4px;font-size:13px;line-height:1.45}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.button-outline-dark{background:transparent;color:#123D32;border:1.5px solid #123D32;gap:8px}
+.button-outline-dark:hover{background:#123D32;color:#F4F0E5}
+.manual-copy-box textarea{font:12px/1.45 var(--mono);background:#fffdf8;border:1px solid rgba(18,61,50,.35);padding:10px;color:#123D32;width:100%}
+
+/* Prevent horizontal overflow on small screens (320px+) */
+.sc-cinema-hero .sc-cinema-title .kinetic-line{white-space:normal}
+.story-home .chapter-two .story-process-head .kinetic-line,
+.featured .kinetic-line,
+.product-feature-copy .kinetic-line,
+.page-intro .kinetic-line,
+.about-hero .kinetic-line,
+.contact-hero .kinetic-line{max-width:100%}
+@media(max-width:420px){
+  .story-home .chapter-three .sc-show-phone{translate:0 0!important}
+  .contact-aside{grid-template-columns:1fr!important}
+  .form-actions{flex-direction:column;align-items:stretch}
+  .form-actions .button{width:100%}
+}
