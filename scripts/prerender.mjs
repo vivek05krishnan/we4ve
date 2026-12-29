@@ -23,7 +23,7 @@ function esc(str) {
     .replace(/>/g, '&gt;');
 }
 
-function buildHeadTags(meta) {
+function buildHeadTags(meta, structuredData) {
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}"/>`,
@@ -44,18 +44,23 @@ function buildHeadTags(meta) {
   if (meta.robots) {
     tags.push(`<meta name="robots" content="${esc(meta.robots)}"/>`);
   }
+  if (Array.isArray(structuredData)) {
+    for (const schema of structuredData) {
+      tags.push(`<script type="application/ld+json">${JSON.stringify(schema)}</script>`);
+    }
+  }
   return tags.join('');
 }
 
-function injectPage(baseHtml, appHtml, meta) {
+function injectPage(baseHtml, appHtml, meta, structuredData) {
   let html = baseHtml
-    // Remove existing title/description/canonical/og/twitter/robots so there are zero duplicates
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<meta\s+name="(?:description|robots|twitter:[^"]+)"[^>]*\/?>/gi, '')
     .replace(/<meta\s+property="og:[^"]+"[^>]*\/?>/gi, '')
-    .replace(/<link\s+rel="canonical"[^>]*\/?>/gi, '');
+    .replace(/<link\s+rel="canonical"[^>]*\/?>/gi, '')
+    .replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
 
-  html = html.replace('</head>', `${buildHeadTags(meta)}</head>`);
+  html = html.replace('</head>', `${buildHeadTags(meta, structuredData)}</head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
   return html;
 }
@@ -70,8 +75,8 @@ const targets = [
 ];
 
 for (const { route, outFile } of targets) {
-  const { html, meta } = render(route);
-  const fullHtml = injectPage(template, html, meta);
+  const { html, meta, structuredData } = render(route);
+  const fullHtml = injectPage(template, html, meta, structuredData);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, fullHtml, 'utf8');
   console.log(`Prerendered ${route} -> ${path.relative(root, outFile)} (${fullHtml.length} bytes)`);

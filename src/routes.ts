@@ -6,6 +6,7 @@ export interface RouteMeta {
   ogType?: 'website';
   ogImage?: string;
   robots?: string;
+  breadcrumb?: string;
 }
 
 export const SITE_ORIGIN = 'https://we4ve.in';
@@ -20,6 +21,7 @@ export const PUBLIC_ROUTES: RouteMeta[] = [
     canonical: `${SITE_ORIGIN}/`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
+    breadcrumb: 'Home',
   },
   {
     path: '/products',
@@ -29,6 +31,7 @@ export const PUBLIC_ROUTES: RouteMeta[] = [
     canonical: `${SITE_ORIGIN}/products`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
+    breadcrumb: 'Products',
   },
   {
     path: '/products/seatcue',
@@ -38,6 +41,7 @@ export const PUBLIC_ROUTES: RouteMeta[] = [
     canonical: `${SITE_ORIGIN}/products/seatcue`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
+    breadcrumb: 'SeatCue',
   },
   {
     path: '/about',
@@ -47,6 +51,7 @@ export const PUBLIC_ROUTES: RouteMeta[] = [
     canonical: `${SITE_ORIGIN}/about`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
+    breadcrumb: 'About',
   },
   {
     path: '/contact',
@@ -56,6 +61,7 @@ export const PUBLIC_ROUTES: RouteMeta[] = [
     canonical: `${SITE_ORIGIN}/contact`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
+    breadcrumb: 'Contact',
   },
 ];
 
@@ -72,4 +78,71 @@ export const NOT_FOUND_META: RouteMeta = {
 export function getRouteMeta(pathname: string): RouteMeta {
   const normalized = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
   return PUBLIC_ROUTES.find((r) => r.path === normalized) ?? NOT_FOUND_META;
+}
+
+export function buildStructuredData(meta: RouteMeta): Record<string, unknown>[] {
+  const org = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'WE4VE',
+    url: `${SITE_ORIGIN}/`,
+    logo: `${SITE_ORIGIN}/apple-touch-icon.png`,
+    email: 'support@we4ve.in',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Kochi',
+      addressRegion: 'Kerala',
+      addressCountry: 'IN',
+    },
+    sameAs: ['https://www.instagram.com/we4ve.in/'],
+  };
+
+  if (meta.path === '/404') return [org];
+
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'WE4VE',
+    url: `${SITE_ORIGIN}/`,
+  };
+
+  const breadcrumbs: Array<{ name: string; item: string }> = [
+    { name: 'Home', item: `${SITE_ORIGIN}/` },
+  ];
+  if (meta.path === '/products/seatcue') {
+    breadcrumbs.push({ name: 'Products', item: `${SITE_ORIGIN}/products` });
+    breadcrumbs.push({ name: 'SeatCue', item: meta.canonical });
+  } else if (meta.path !== '/') {
+    breadcrumbs.push({ name: meta.breadcrumb ?? meta.title, item: meta.canonical });
+  }
+
+  const graph: Record<string, unknown>[] = [
+    org,
+    website,
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((b, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: b.name,
+        item: b.item,
+      })),
+    },
+  ];
+
+  if (meta.path === '/products/seatcue') {
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'SeatCue',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description: meta.description,
+      url: meta.canonical,
+      publisher: { '@type': 'Organization', name: 'WE4VE' },
+    });
+  }
+
+  return graph;
 }
