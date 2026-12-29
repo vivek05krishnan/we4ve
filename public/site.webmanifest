@@ -1,0 +1,27 @@
+{
+  "name": "WE4VE",
+  "short_name": "WE4VE",
+  "description": "WE4VE is a software product company from Kochi, India. We design, develop and bring useful digital products to life.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#123D32",
+  "theme_color": "#24483B",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-64x64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

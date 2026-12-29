@@ -5,8 +5,14 @@ const ROUTES = ['/', '/products', '/products/seatcue', '/about', '/contact'] as 
 const VIEWPORTS = [
   { width: 320, height: 720, label: '320x720' },
   { width: 375, height: 812, label: '375x812' },
+  { width: 390, height: 844, label: '390x844' },
+  { width: 430, height: 932, label: '430x932' },
   { width: 768, height: 1024, label: '768x1024' },
-  { width: 1366, height: 820, label: '1366x820' },
+  { width: 1024, height: 768, label: '1024x768' },
+  { width: 1280, height: 800, label: '1280x800' },
+  { width: 1440, height: 900, label: '1440x900' },
+  { width: 1920, height: 1080, label: '1920x1080' },
+  { width: 2560, height: 1440, label: '2560x1440' },
 ] as const;
 
 test.describe('HTTP, SEO, crawler files, and no-JS prerendered HTML', () => {
@@ -35,6 +41,9 @@ test.describe('HTTP, SEO, crawler files, and no-JS prerendered HTML', () => {
     const png32 = await request.get('/favicon-32x32.png');
     expect(png32.status()).toBe(200);
     expect(png32.headers()['content-type']).toContain('image/png');
+    const manifest = await request.get('/site.webmanifest');
+    expect(manifest.status()).toBe(200);
+    expect(await manifest.text()).toContain('"name": "WE4VE"');
 
     const missing = await request.get('/this-route-does-not-exist');
     expect(missing.status()).toBe(404);
@@ -58,6 +67,7 @@ test.describe('HTTP, SEO, crawler files, and no-JS prerendered HTML', () => {
       expect(html, `${route} title`).toContain('<title>');
       expect(html, `${route} canonical`).toContain('rel="canonical"');
       expect(html, `${route} og:image`).toContain('https://we4ve.in/og-we4ve.png');
+      expect(html, `${route} json-ld`).toContain('application/ld+json');
       expect(html, `${route} H1`).toContain(expectedH1[route]);
     }
     const contactHtml = await (await request.get('/contact')).text();
@@ -66,6 +76,21 @@ test.describe('HTTP, SEO, crawler files, and no-JS prerendered HTML', () => {
 });
 
 test.describe('Critical journeys & interactive fixes', () => {
+  test('Macintosh & pixel-art cat mascot respond to interactions with zero console errors', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const wrap = page.locator('.computer-wrap');
+    await expect(wrap).toBeVisible();
+    const catBtn = page.getByRole('button', { name: 'Play with the sleeping cat' });
+    await catBtn.focus();
+    await catBtn.press('Enter');
+    await expect(page.locator('.crt-message')).toContainText('You found me.');
+    await expect(wrap).toHaveAttribute('data-cat-state', /playing|returningToSleep|sleeping/);
+    expect(errors).toEqual([]);
+  });
+
   test('01: Footer CTA from /contact bottom scrolls to #enquiry and focuses name field on repeated clicks', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/contact');

@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import { App } from './App';
-import { getRouteMeta } from './routes';
+import { buildStructuredData, getRouteMeta } from './routes';
 
 export function render(url: string) {
   const html = renderToString(
@@ -13,5 +13,6 @@ export function render(url: string) {
     </React.StrictMode>,
   );
   const meta = getRouteMeta(url);
-  return { html, meta };
+  const structuredData = buildStructuredData(meta);
+  return { html, meta, structuredData };
 }

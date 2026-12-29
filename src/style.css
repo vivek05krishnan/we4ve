@@ -1244,3 +1244,13 @@ body:has(.seatcue-page) .site-header .brand .brand-four{color:var(--accent-on-da
   .form-actions{flex-direction:column;align-items:stretch}
   .form-actions .button{width:100%}
 }
+
+/* Preserve visible keyboard focus on the vintage Macintosh mouse hotspot */
+.mouse-hotspot:focus-visible{outline:2px solid #F4F0E5!important;outline-offset:2px}
+/* Crisp pixel-art cat mascot across rendering engines */
+.mascot-sprite{image-rendering:-moz-crisp-edges;image-rendering:pixelated}
+/* Touch-friendly minimum target size for seat pills and header toggle */
+@media(min-width:1920px){
+  .hero{padding-inline:max(calc((100vw - 1440px)/2),8vw)}
+  .computer-wrap{right:max(calc((100vw - 1560px)/2),4vw)}
+}

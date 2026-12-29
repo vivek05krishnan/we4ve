@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-ro
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import './style.css';
-import { getRouteMeta } from './routes';
+import { buildStructuredData, getRouteMeta } from './routes';
 import {
   ALLOWED_SUBJECTS,
   FIELD_LIMITS,
@@ -85,6 +85,16 @@ function RouteMetaManager() {
       upsertMeta('meta[name="robots"]', 'name', 'robots', meta.robots);
     } else if (robotsEl) {
       robotsEl.remove();
+    }
+
+    document.head
+      .querySelectorAll('script[type="application/ld+json"]')
+      .forEach((el) => el.remove());
+    for (const schema of buildStructuredData(meta)) {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
     }
   }, [pathname]);
   return null;
@@ -227,6 +237,7 @@ function EnquiryLink({
 }
 
 function Footer({ story = false }: { story?: boolean }) {
+  const year = new Date().getFullYear();
   return (
     <footer className={`footer${story ? ' story-footer' : ''}`}>
       <div className="footer-top">
@@ -242,7 +253,7 @@ function Footer({ story = false }: { story?: boolean }) {
       <div className="footer-bottom">
         <Mark light />
         <span>
-          © 2026 WE4VE. All rights reserved. <i aria-hidden="true">·</i> Kochi, India
+          © {year} WE4VE. All rights reserved. <i aria-hidden="true">·</i> Kochi, India
         </span>
         <div className="footer-links">
           <Link to="/">Home</Link>
@@ -1489,6 +1500,7 @@ function Contact() {
                     name="name"
                     type="text"
                     required
+                    autoComplete="name"
                     maxLength={FIELD_LIMITS.name.max}
                     placeholder="Your name"
                     value={values.name}
@@ -1510,6 +1522,7 @@ function Contact() {
                     name="email"
                     type="email"
                     required
+                    autoComplete="email"
                     maxLength={FIELD_LIMITS.email.max}
                     placeholder="you@company.com"
                     value={values.email}
@@ -1533,6 +1546,7 @@ function Contact() {
                   id={`${formId}-company`}
                   name="company"
                   type="text"
+                  autoComplete="organization"
                   maxLength={FIELD_LIMITS.company.max}
                   placeholder="Where you work"
                   value={values.company}
