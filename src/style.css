@@ -953,9 +953,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   color:var(--muted-on-dark)!important;
 }
 
-/* Ensure story footer top paragraph on dark green stays bright and readable */
+/* Story footer on cream background uses dark readable text; dark footers use light text */
 body:has(.story-home) footer.story-footer .footer-top p,
-.footer.story-footer .footer-top p{
+body:has(.seatcue-page) footer.story-footer .footer-top p{
+  color:#4A5850!important;
+}
+body:has(.story-home) footer.story-footer .footer-top .eyebrow,
+body:has(.seatcue-page) footer.story-footer .footer-top .eyebrow{
+  color:#123D32!important;
+}
+.footer:not(.story-footer) .footer-top p{
   color:#E6EDE8!important;
 }
 
