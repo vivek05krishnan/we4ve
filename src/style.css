@@ -1005,12 +1005,12 @@ body:has(.seatcue-page) footer.story-footer .footer-top .eyebrow{
   color:#DCE5DF!important;
 }
 
-/* Accent & CTA buttons on dark green with accessible contrast (5.7:1+) */
+/* Vibrant terracotta-orange CTA buttons with WCAG AA 5.2:1 contrast */
 .button-dark,
 .contact-form .button-dark,
 .story-home .chapter-three .button-dark,
 .story-home .chapter-five .button-dark,
-.featured .button{background:#E39B77!important;color:#123D32!important}
+.featured .button{background:#DF7E4C!important;color:#0D2B23!important}
 .button-dark:hover,
 .contact-form .button-dark:hover,
 .story-home .chapter-three .button-dark:hover,
@@ -1018,13 +1018,14 @@ body:has(.seatcue-page) footer.story-footer .footer-top .eyebrow{
 .featured .button:hover{background:#123D32!important;color:#F4F0E5!important}
 .hero .button-dark:hover,
 .story-home .chapter-three .button-dark:hover,
-.story-home .chapter-five .button-dark:hover{background:#D5E0C3!important;color:#123D32!important}
+.story-home .chapter-five .button-dark:hover{background:#D5E0C3!important;color:#0D2B23!important}
+/* Pure white Start a conversation / footer CTA buttons */
 .footer-top .button-cream,
 .footer.story-footer .footer-top .button-cream,
-.seatcue-page .sc-cta .button-cream{background:#F4F0E5!important;color:#123D32!important}
+.seatcue-page .sc-cta .button-cream{background:#FFFFFF!important;color:#123D32!important;border:1px solid rgba(18,61,50,.14)!important}
 .footer-top .button-cream:hover,
 .footer.story-footer .footer-top .button-cream:hover,
-.seatcue-page .sc-cta .button-cream:hover{background:#D5E0C3!important;color:#123D32!important}
+.seatcue-page .sc-cta .button-cream:hover{background:#D5E0C3!important;color:#123D32!important;border-color:#D5E0C3!important}
 .story-home .chapter-two .story-step{opacity:1!important}
 .story-home .chapter-two .story-step p{color:#4A5850!important;opacity:1!important}
 .seatcue-phone .sc-show-meta,.sc-interactive-phone .sc-show-meta{color:#4A5850!important}
