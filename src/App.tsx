@@ -1500,7 +1500,7 @@ function Contact() {
         <ScrollSection className="contact-layout">
           <div className="contact-aside">
             <h2 className="sr-only">Contact details</h2>
-            <div>
+            <div className="contact-group">
               <span className="eyebrow">FIND US</span>
               <h3>
                 Kochi, Kerala
@@ -1508,21 +1508,38 @@ function Contact() {
                 India
               </h3>
             </div>
-            <div>
+            <div className="contact-group">
               <span className="eyebrow">SAY HELLO</span>
-              <a href="mailto:support@we4ve.in">
-                support@we4ve.in <ArrowUpRight size={15} aria-hidden="true" />
+              <a className="contact-direct-link" href="mailto:support@we4ve.in">
+                support@we4ve.in <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <small>For product ideas, SeatCue questions and studio enquiries.</small>
             </div>
-            <div>
+            <div className="contact-group">
               <span className="eyebrow">AROUND THE WEB</span>
               <div className="social-placeholder">
-                <a href="https://www.instagram.com/we4ve.in/" target="_blank" rel="noreferrer">
+                <a className="contact-direct-link" href="https://www.instagram.com/we4ve.in/" target="_blank" rel="noreferrer">
                   Instagram <span>@we4ve.in</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
+            </div>
+            <div className="contact-group contact-next">
+              <span className="eyebrow">WHAT HAPPENS NEXT</span>
+              <ol className="contact-steps">
+                <li>
+                  <span>01</span>
+                  <p>We read your brief carefully.</p>
+                </li>
+                <li>
+                  <span>02</span>
+                  <p>We follow up to clarify goals &amp; scope.</p>
+                </li>
+                <li>
+                  <span>03</span>
+                  <p>We propose a clear, practical next step.</p>
+                </li>
+              </ol>
             </div>
           </div>
 
