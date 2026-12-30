@@ -304,10 +304,10 @@ function ScrollSection({
     <motion.section
       id={id}
       className={className}
-      initial={false}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.5, ease: [0.22, 0.7, 0.2, 1] }}
+      initial={reduce ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.14 }}
+      transition={{ duration: 0.62, ease: [0.22, 0.7, 0.2, 1] }}
     >
       {children}
     </motion.section>
@@ -326,8 +326,27 @@ function KineticTitle({
 }) {
   const reduce = useReducedMotion();
   const label = lines.map((line) => line.map((part) => part.text).join(' ')).join(' ');
+  const variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.065, delayChildren: 0.04 } },
+  };
+  const word = {
+    hidden: { opacity: 0, y: reduce ? 0 : '0.55em', rotate: reduce ? 0 : 2 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      rotate: 0,
+      transition: { duration: 0.5, ease: [0.22, 0.7, 0.2, 1] as const },
+    },
+  };
   const content = (
-    <span aria-hidden="true">
+    <motion.span
+      variants={variants}
+      initial={reduce ? 'visible' : 'hidden'}
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.5 }}
+      aria-hidden="true"
+    >
       {lines.map((line, i) => (
         <span className="kinetic-line" key={i}>
           {line.map((part, j) =>
@@ -336,12 +355,9 @@ function KineticTitle({
               .split(/\s+/)
               .map((token, k) => (
                 <motion.span
+                  variants={word}
                   className={`kinetic-word${part.accent ? ' is-accent' : ''}`}
                   key={`${j}-${k}`}
-                  initial={false}
-                  whileInView={reduce ? undefined : { y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: (i * 2 + k) * 0.03, ease: [0.22, 0.7, 0.2, 1] }}
                 >
                   {token}
                 </motion.span>
@@ -349,16 +365,16 @@ function KineticTitle({
           )}
         </span>
       ))}
-    </span>
+    </motion.span>
   );
   return as === 'h1' ? (
-    <h1 className={className} aria-label={label}>
+    <motion.h1 className={className} aria-label={label}>
       {content}
-    </h1>
+    </motion.h1>
   ) : (
-    <h2 className={className} aria-label={label}>
+    <motion.h2 className={className} aria-label={label}>
       {content}
-    </h2>
+    </motion.h2>
   );
 }
 
@@ -739,7 +755,13 @@ function SeatCueHeroVisual({ interactive = false }: { interactive?: boolean }) {
 
   if (interactive) {
     return (
-      <div className="sc-cinema-stage" data-testid="seatcue-detail-demo">
+      <motion.div
+        className="sc-cinema-stage"
+        data-testid="seatcue-detail-demo"
+        initial={reduce ? false : { opacity: 0, y: 30, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 0.7, 0.2, 1] }}
+      >
         <div className="sc-cinema-glow" aria-hidden="true" />
         <div className="sc-velvet-fold fold-one" aria-hidden="true" />
         <div className="sc-velvet-fold fold-two" aria-hidden="true" />
@@ -756,15 +778,24 @@ function SeatCueHeroVisual({ interactive = false }: { interactive?: boolean }) {
           <i />
           <i />
         </div>
-        <SeatCueSamplePhone variant="iphone" />
+        <motion.div
+          animate={reduce ? undefined : { y: [0, -5, 0] }}
+          transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <SeatCueSamplePhone variant="iphone" />
+        </motion.div>
         <span className="sc-stage-caption">A GOOD FILM. SOMETHING GOOD TO GO WITH IT.</span>
-      </div>
+      </motion.div>
     );
   }
 
   return (
     <motion.div
       className="sc-cinema-stage"
+      initial={reduce ? false : { opacity: 0, y: 30, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 0.7, 0.2, 1] }}
       aria-label="Decorative preview of the SeatCue snack ordering interface beside popcorn and a cold drink"
     >
       <div className="sc-cinema-glow" aria-hidden="true" />
@@ -862,13 +893,13 @@ function Home() {
         <ScrollSection id="chapter-01" className="hero chapter chapter-one">
           <div className="hero-copy">
             <h1 aria-label="Good ideas deserve to be built.">
-              <span className="kinetic-word" aria-hidden="true">Good</span>{' '}
-              <span className="kinetic-word" aria-hidden="true">ideas</span>
+              <motion.span className="kinetic-word" aria-hidden="true" initial={reduce ? false : { opacity: 0, y: '0.55em' }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.56, delay: 0.05, ease: [0.22, 0.7, 0.2, 1] }}>Good</motion.span>{' '}
+              <motion.span className="kinetic-word" aria-hidden="true" initial={reduce ? false : { opacity: 0, y: '0.55em' }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.56, delay: 0.14, ease: [0.22, 0.7, 0.2, 1] }}>ideas</motion.span>
               <br />
-              <span className="kinetic-word" aria-hidden="true">deserve</span>{' '}
-              <span className="kinetic-word" aria-hidden="true">to</span>
+              <motion.span className="kinetic-word" aria-hidden="true" initial={reduce ? false : { opacity: 0, y: '0.55em' }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.56, delay: 0.23, ease: [0.22, 0.7, 0.2, 1] }}>deserve</motion.span>{' '}
+              <motion.span className="kinetic-word" aria-hidden="true" initial={reduce ? false : { opacity: 0, y: '0.55em' }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.56, delay: 0.32, ease: [0.22, 0.7, 0.2, 1] }}>to</motion.span>
               <br />
-              <em className="kinetic-word" aria-hidden="true">be built.</em>
+              <motion.em className="kinetic-word" aria-hidden="true" initial={reduce ? false : { opacity: 0, y: '0.55em' }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.56, delay: 0.41, ease: [0.22, 0.7, 0.2, 1] }}>be built.</motion.em>
             </h1>
             <p>
               WE4VE is a software product company from Kochi, India. We design, develop and bring useful digital products to life.
@@ -894,9 +925,14 @@ function Home() {
                 [{ text: 'A way to connect.', accent: true }],
               ]}
             />
-            <p>
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.3 }}
+              transition={{ duration: 0.62, delay: 0.16, ease: [0.22, 0.7, 0.2, 1] }}
+            >
               At WE4VE, we believe technology should create meaningful experiences. We bring creativity and thoughtful engineering together to build digital products that make everyday interactions better.
-            </p>
+            </motion.p>
             <Link className="arrow-link" to="/about">
               A little more about us <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
@@ -911,8 +947,10 @@ function Home() {
                 className={`story-step${i === activeStep ? ' is-current' : ''}${i < activeStep ? ' is-complete' : ''}`}
                 key={title}
                 onViewportEnter={() => setActiveStep(i)}
-                initial={false}
-                transition={{ duration: reduce ? 0 : 0.35 }}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.1 }}
+                transition={{ duration: 0.4, delay: i * 0.055 }}
                 aria-current={i === activeStep ? 'step' : undefined}
               >
                 <span className="step-number">0{i + 1}</span>
@@ -1038,6 +1076,7 @@ function Products() {
 }
 
 function SeatCue() {
+  const reduce = useReducedMotion();
   const [selectedSeatId, setSelectedSeatId] = useState(DEFAULT_SELECTED_SEAT_ID);
 
   return (
@@ -1127,15 +1166,21 @@ function SeatCue() {
               ['02', 'Choose', 'Browse the food and drinks menu.'],
               ['03', 'Order', 'Add items and choose delivery or pickup.'],
               ['04', 'Enjoy', 'Get back to the film and follow sample order updates.'],
-            ].map(([n, t, d]) => (
-              <article key={n}>
+            ].map(([n, t, d], i) => (
+              <motion.article
+                key={n}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{ duration: 0.42, delay: i * 0.08 }}
+              >
                 <span>{n}</span>
                 <div>
                   <h3>{t}</h3>
                   <p>{d}</p>
                 </div>
                 <ArrowRight size={18} aria-hidden="true" />
-              </article>
+              </motion.article>
             ))}
           </div>
         </ScrollSection>
@@ -1156,14 +1201,20 @@ function SeatCue() {
               ['01', 'Stay in your seat', 'Browse the menu without leaving the auditorium.'],
               ['02', 'Choose your handoff', 'Select seat-side delivery or express counter pickup when available.'],
               ['03', 'Follow the order', 'See clear sample updates from received to ready.'],
-            ].map(([n, t, d]) => (
-              <article key={n}>
+            ].map(([n, t, d], i) => (
+              <motion.article
+                key={n}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.38, delay: i * 0.07 }}
+              >
                 <span>{n}</span>
                 <div>
                   <h3>{t}</h3>
                   <p>{d}</p>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </ScrollSection>
@@ -1188,6 +1239,7 @@ function SeatCue() {
 }
 
 function About() {
+  const reduce = useReducedMotion();
   return (
     <>
       <main>
@@ -1228,12 +1280,18 @@ function About() {
               ['01', 'Start with people.', 'A good product begins with listening to the people who live with the problem.'],
               ['02', 'Make the useful thing simple.', 'Thoughtful software gets out of the way and makes a moment feel easier.'],
               ['03', 'Build what we believe in.', 'We want to make and bring our own products into the world, not just talk about ideas.'],
-            ].map(([n, t, d]) => (
-              <article key={n}>
+            ].map(([n, t, d], i) => (
+              <motion.article
+                key={n}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.22 }}
+                transition={{ duration: 0.4, delay: i * 0.09 }}
+              >
                 <span>{n}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
-              </article>
+              </motion.article>
             ))}
           </div>
         </ScrollSection>
@@ -1702,20 +1760,30 @@ function ScrollManager() {
 }
 
 export function App() {
+  const loc = useLocation();
+  const reduce = useReducedMotion();
   return (
     <>
       <RouteMetaManager />
       <ScrollManager />
       <Header />
       <AnimatePresence mode="wait">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/products/seatcue" element={<SeatCue />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <motion.div
+          key={loc.pathname}
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: reduce ? 0 : 0.24, ease: 'easeOut' }}
+        >
+          <Routes location={loc}>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/seatcue" element={<SeatCue />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </motion.div>
       </AnimatePresence>
     </>
   );
