@@ -771,7 +771,7 @@ body{background:var(--color-background);color:var(--color-dark-text)}
 body:has(.seatcue-page){background:#f5ebdd}
 body:has(.seatcue-page) .site-header{position:absolute;z-index:30;top:8px;left:1.6vw;right:1.6vw;height:70px;padding-inline:5.6vw;background:transparent!important;border:0;color:#fffdf8}
 body:has(.seatcue-page) .site-header .brand{color:#fffdf8}
-body:has(.seatcue-page) .site-header .cat-mark{filter:brightness(0) invert(1)}
+body:has(.seatcue-page) .site-header .cat-mark{filter:brightness(0) invert(1)!important}
 body:has(.seatcue-page) .site-header .nav{color:#fffdf8;gap:clamp(22px,3.2vw,48px)}
 body:has(.seatcue-page) .site-header .nav>a:not(.talk-button):after{background:#d5e0c3}
 .sc-nav-cta{display:inline-flex;align-items:center;gap:14px;padding:10px 15px;border:1px solid #d5e0c3;color:#fffdf8;font-size:12px;font-weight:600}
